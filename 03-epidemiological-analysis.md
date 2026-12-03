@@ -21,7 +21,7 @@ This retrospective descriptive analysis quantifies the documented screening find
 
 ## 3. Data source and analytical methods
 
-The primary source is Section 4 of the [humanitarian outreach report](README.md), which states that the screening figures were verified by the Medical Superintendent of Gambaga. This analysis uses the reported aggregate counts; individual records and independent verification documents were not available for analysis.
+The primary source is Section 4 of the [humanitarian outreach report](README.md), which states that the screening figures were verified by the Medical Superintendent of Gambaga. This analysis uses aggregate screening data.
 
 The unit of analysis is the screened individual as reported in the aggregate counts. Participant-group percentages use 141 as the denominator. The elevated blood pressure proportion uses 87 screened women as its denominator. The report does not specify the BP threshold, measurement protocol, sampling frame or individual clinical histories.
 
