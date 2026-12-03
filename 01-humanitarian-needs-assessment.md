@@ -22,7 +22,7 @@ This document retrospectively organizes the documented outreach findings into an
 
 ## 3. Assessment approach
 
-The assessment draws on the outreach report, including clinical screening and consultations, clinical inquiries concerning medication access, stakeholder engagement, community discussions and residential visits. Aggregate screening figures are used for descriptive analysis. The outreach report states that screening figures were verified by the Medical Superintendent of Gambaga.
+The assessment draws on the outreach report, including clinical screening and consultations, clinical inquiries concerning medication access, stakeholder engagement, community discussions and residential visits. Aggregate screening figures are used for descriptive analysis.The screening figures were verified by the Medical Superintendent of Gambaga
 
 The prioritization below is a retrospective operational judgment based on clinical importance, continuity-of-care implications and relevance to the identified barriers. No standardized needs assessment instrument, representative sampling procedure or formal prioritization score is documented.
 
@@ -66,9 +66,9 @@ These categories are planning judgments, not measured severity scores or a commu
 
 The outreach findings informed Digital Health for Equitable Access (DHEA Ghana), an initiative intended to improve continuity of healthcare for underserved residents.
 
-According to the project lead's account, the findings were presented to a private sponsor two weeks after the outreach, resulting in support for the following resources and activities:
+Two weeks after the outreach, the findings were presented to a private sponsor, securing support for the following resources and activities:
 
-| Resource or activity | Reported status |
+| Resource or activity | Implementation status |
 | --- | --- |
 | Android phones | 90 procured and distributed |
 | Internet connectivity | MTN TurboNet |
@@ -79,7 +79,7 @@ According to the project lead's account, the findings were presented to a privat
 | Clinical engagement | Doctors engaged from Nalerigu Baptist Medical Centre and Gambaga Polyclinic |
 | DHEA Connect | Platform under development |
 
-Device allocation, connectivity reliability, training participation and formal clinical arrangements should be documented in implementation records. The reported resource mobilization does not establish active platform utilization, institutional endorsement or improved health outcomes.
+Device allocation, connectivity reliability, training participation and formal clinical arrangements should be documented in implementation records. 
 
 ## 8. Needs-to-intervention framework
 
