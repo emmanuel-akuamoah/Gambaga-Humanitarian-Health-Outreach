@@ -1,0 +1,1326 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gambaga humanitarian health outreach and DHEA Ghana public health impact dashboard.">
+<title>Gambaga Health Equity Dashboard | DHEA Ghana</title>
+
+<style>
+:root {
+  --primary: #12464b;
+  --teal: #16877d;
+  --blue: #478eb8;
+  --gold: #d6a04c;
+  --orange: #b96d38;
+  --background: #f3f6f7;
+  --surface: #ffffff;
+  --text: #183438;
+  --muted: #607478;
+  --border: #dce5e7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(120deg, #103c42, #17665f);
+  color: white;
+  padding: 55px 24px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+header .eyebrow { color: #b2ded7; }
+
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+header p {
+  color: #d5ebe7;
+  max-width: 760px;
+}
+
+h2 {
+  font-size: 23px;
+  margin: 0 0 18px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+a { color: var(--teal); }
+
+.header-link {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  border: 1px solid #8ac1b9;
+  padding: 9px 17px;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+
+.header-link:hover {
+  background: rgba(255,255,255,.12);
+}
+
+nav {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+}
+
+nav .container {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover { text-decoration: underline; }
+
+main { padding: 30px 24px; }
+
+section { margin-bottom: 30px; }
+
+.section-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.notice {
+  background: #e7f2f0;
+  border-left: 4px solid var(--teal);
+  padding: 16px 20px;
+  margin-bottom: 26px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(20,60,65,.04);
+}
+
+.kpi {
+  border-top: 4px solid var(--teal);
+}
+
+.kpi-value {
+  font-size: 39px;
+  line-height: 1.3;
+  color: var(--primary);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.donut-wrap {
+  width: 210px;
+  height: 210px;
+  position: relative;
+}
+
+.donut {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--teal) 0% 61.70212766%,
+    var(--blue) 61.70212766% 90.07092199%,
+    var(--gold) 90.07092199% 100%
+  );
+}
+
+.donut-center {
+  position: absolute;
+  inset: 36px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-size: 38px;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.legend-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend strong { display: block; }
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.filter.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.filter-result {
+  background: #f1f6f5;
+  padding: 15px;
+  border-radius: 8px;
+  min-height: 110px;
+}
+
+.filter-result strong {
+  font-size: 25px;
+  color: var(--primary);
+}
+
+.bp-value {
+  color: var(--orange);
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.bp-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #dfe8e9;
+  margin: 24px 0 15px;
+}
+
+.bp-elevated {
+  width: 33.333333%;
+  background: var(--orange);
+}
+
+.bp-other {
+  width: 66.666667%;
+  background: #dfe8e9;
+}
+
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.callout {
+  background: #faf3e8;
+  padding: 14px;
+  border-radius: 6px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #79552e;
+}
+
+.table-scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: #f1f6f5;
+  color: var(--primary);
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.completed {
+  background: #e0f2e8;
+  color: #236344;
+}
+
+.reported {
+  background: #e6eef8;
+  color: #315e8a;
+}
+
+.progress {
+  background: #fff0d8;
+  color: #895b17;
+}
+
+.planned {
+  background: #edf0f1;
+  color: #59676a;
+}
+
+.timeline {
+  margin: 10px 0 0 10px;
+  padding-left: 25px;
+  border-left: 2px solid #cbdedb;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 25px 0;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid white;
+}
+
+.timeline-item.future::before {
+  background: #a7b8ba;
+}
+
+.timeline-date {
+  color: var(--teal);
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.timeline-item p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.outcome {
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.outcome-value {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--muted);
+  margin: 10px 0;
+}
+
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.document-link {
+  display: block;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--primary);
+  background: white;
+}
+
+.document-link:hover {
+  border-color: var(--teal);
+  background: #f1f8f6;
+}
+
+.document-link strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.document-link span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.action-button {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 13px;
+  margin: 5px 8px 5px 0;
+}
+
+.action-button:hover { background: var(--teal); }
+
+footer {
+  background: #123c42;
+  color: #d6e7e6;
+  padding: 35px 24px;
+  font-size: 14px;
+}
+
+footer a { color: #b1e1d7; }
+
+footer strong {
+  color: white;
+  font-size: 17px;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-columns { grid-template-columns: 1fr; }
+  .outcome-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  main { padding: 20px 14px; }
+  header { padding: 35px 18px; }
+  .card { padding: 18px; }
+  .kpi-grid { gap: 10px; }
+  .kpi-value { font-size: 30px; }
+  .kpi-label { font-size: 13px; }
+  .outcome-grid, .document-grid {
+    grid-template-columns: 1fr;
+  }
+  .chart-layout { flex-direction: column; }
+  .legend { width: 100%; }
+}
+
+@media print {
+  nav, .filter-group, .action-button, .header-link {
+    display: none;
+  }
+  body { background: white; }
+  .card { box-shadow: none; break-inside: avoid; }
+  header, footer {
+    background: white;
+    color: black;
+  }
+  header p, header .eyebrow, footer strong, footer a {
+    color: black;
+  }
+  .donut, .bp-bar, .swatch, .status {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <div class="eyebrow">
+      DHEA Ghana | Public Health Intelligence
+    </div>
+
+    <h1>Gambaga Health Equity Dashboard</h1>
+
+    <p>
+      Translating humanitarian healthcare, epidemiological
+      evidence and digital innovation into sustainable
+      pathways for equitable healthcare access.
+    </p>
+
+    <p>
+      Gambaga, North East Region, Ghana<br>
+      Outreach: October 2026 | Portfolio snapshot: December 2026
+    </p>
+
+    <a class="header-link"
+       href="https://github.com/emmanuel-akuamoah/Gambaga-Humanitarian-Health-Outreach">
+       View full outreach report
+    </a>
+  </div>
+</header>
+
+<nav aria-label="Dashboard navigation">
+  <div class="container">
+    <a href="#overview">Overview</a>
+    <a href="#population">Population</a>
+    <a href="#clinical">Clinical findings</a>
+    <a href="#implementation">Implementation</a>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#documents">Documentation</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="notice">
+    <strong>Evidence status:</strong>
+    This dashboard presents documented aggregate outreach
+    findings, project-lead-reported resource mobilization
+    and proposed evaluation activities. Intended coverage
+    is not equivalent to confirmed service utilization.
+    Longitudinal intervention outcomes are not yet available.
+  </div>
+
+  <section id="overview">
+    <div class="section-label">01 / Project overview</div>
+    <h2>Key indicators</h2>
+
+    <div class="kpi-grid">
+
+      <article class="card kpi">
+        <div class="kpi-value">141</div>
+        <div class="kpi-label">Individuals screened</div>
+        <div class="small">October 2026 humanitarian outreach</div>
+      </article>
+
+      <article class="card kpi">
+        <div class="kpi-value">127</div>
+        <div class="kpi-label">Intended DHEA beneficiaries</div>
+        <div class="small">87 women and 40 children</div>
+      </article>
+
+      <article class="card kpi">
+        <div class="kpi-value">33.3%</div>
+        <div class="kpi-label">Women with elevated BP</div>
+        <div class="small">29 of 87 screened women</div>
+      </article>
+
+      <article class="card kpi">
+        <div class="kpi-value">90</div>
+        <div class="kpi-label">Android smartphones</div>
+        <div class="small">Reported procured and distributed</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="population">
+    <div class="section-label">02 / Population analysis</div>
+    <h2>Humanitarian outreach reach</h2>
+
+    <div class="two-columns">
+
+      <article class="card">
+        <h3>Population distribution</h3>
+        <p class="small">Distribution of all 141 outreach participants.</p>
+
+        <div class="chart-layout">
+
+          <div class="donut-wrap"
+               role="img"
+               aria-label="87 women, 40 children and 14 surrounding community members">
+            <div class="donut" id="populationDonut"></div>
+            <div class="donut-center">
+              <strong id="donutValue">141</strong>
+              <span class="small" id="donutLabel">Screened</span>
+            </div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item">
+              <span class="swatch" style="background:#16877d"></span>
+              <div>
+                <span class="small">Women</span>
+                <strong>87 (61.7%)</strong>
+              </div>
+            </div>
+
+            <div class="legend-item">
+              <span class="swatch" style="background:#478eb8"></span>
+              <div>
+                <span class="small">Children</span>
+                <strong>40 (28.4%)</strong>
+              </div>
+            </div>
+
+            <div class="legend-item">
+              <span class="swatch" style="background:#d6a04c"></span>
+              <div>
+                <span class="small">Surrounding community</span>
+                <strong>14 (9.9%)</strong>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="filter-group" aria-label="Population filters">
+          <button class="filter active"
+                  data-group="all"
+                  aria-pressed="true">All</button>
+          <button class="filter"
+                  data-group="women"
+                  aria-pressed="false">Women</button>
+          <button class="filter"
+                  data-group="children"
+                  aria-pressed="false">Children</button>
+          <button class="filter"
+                  data-group="community"
+                  aria-pressed="false">Community</button>
+        </div>
+
+        <div class="filter-result" aria-live="polite">
+          <strong id="filterValue">141 participants</strong>
+          <div id="filterDescription">
+            Total documented humanitarian outreach reach.
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Outreach reach versus intended intervention coverage</h3>
+
+        <p class="small">
+          DHEA Ghana focuses on residents of the Gambaga
+          Outcast Home.
+        </p>
+
+        <div class="stat-line">
+          <span>Total outreach population</span>
+          <strong>141</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>Women residing at the home</span>
+          <strong>87</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>Children residing at the home</span>
+          <strong>40</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>Intended DHEA coverage</span>
+          <strong>127</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>Other outreach participants</span>
+          <strong>14</strong>
+        </div>
+
+        <div class="callout">
+          The 127 intended beneficiaries represent the
+          planned intervention population, not confirmed
+          enrollment or active digital healthcare users.
+          Children are intended to access appropriate
+          services through caretaker-assisted arrangements.
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="clinical">
+    <div class="section-label">03 / Descriptive epidemiology</div>
+    <h2>Clinical screening findings</h2>
+
+    <div class="two-columns">
+
+      <article class="card">
+        <h3>Elevated blood pressure among screened women</h3>
+
+        <div class="bp-value">33.3%</div>
+        <p>29 of 87 women had elevated BP readings.</p>
+
+        <div class="bp-bar"
+             role="img"
+             aria-label="29 of 87 women had elevated blood pressure readings">
+          <div class="bp-elevated"></div>
+          <div class="bp-other"></div>
+        </div>
+
+        <div class="legend-item">
+          <span class="swatch" style="background:#b96d38"></span>
+          <span>Elevated BP readings: <strong>29</strong></span>
+        </div>
+
+        <div class="legend-item" style="margin-top:12px">
+          <span class="swatch" style="background:#dfe8e9"></span>
+          <span>Not reported as elevated: <strong>58</strong></span>
+        </div>
+
+        <div class="callout">
+          Elevated screening BP does not establish confirmed
+          hypertension. The remaining 58 women cannot
+          automatically be classified as normotensive.
+        </div>
+
+        <p class="small">
+          Calculation: (29 ÷ 87) × 100 = 33.3%, rounded
+          to one decimal place.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Healthcare access barriers</h3>
+
+        <p>
+          Clinical inquiries during the outreach identified
+          stigma-related difficulties obtaining medication
+          refills.
+        </p>
+
+        <h3>Immediate response</h3>
+
+        <ul>
+          <li>Clinical consultations and screening.</li>
+          <li>On-site antihypertensive medication refills from donated supplies.</li>
+          <li>Preventive health education.</li>
+          <li>Community engagement addressing discrimination.</li>
+        </ul>
+
+        <h3>Longer-term response</h3>
+
+        <p>
+          DHEA Ghana was initiated to support sustained
+          healthcare access, clinical follow-up and
+          medication refill coordination.
+        </p>
+
+        <div class="callout">
+          The frequency of stigma-related barriers was
+          not quantified. These findings should not be
+          interpreted as population prevalence estimates.
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="implementation">
+    <div class="section-label">04 / Intervention implementation</div>
+    <h2>From humanitarian outreach to DHEA Ghana</h2>
+
+    <article class="card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Description</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Humanitarian outreach</td>
+              <td>Clinical screening and community engagement</td>
+              <td><span class="status completed">Completed</span></td>
+            </tr>
+
+            <tr>
+              <td>Private sponsorship</td>
+              <td>Support secured two weeks after outreach</td>
+              <td><span class="status reported">Reported secured</span></td>
+            </tr>
+
+            <tr>
+              <td>Digital devices</td>
+              <td>90 Android smartphones</td>
+              <td><span class="status reported">Reported distributed</span></td>
+            </tr>
+
+            <tr>
+              <td>Internet connectivity</td>
+              <td>MTN TurboNet</td>
+              <td><span class="status reported">Reported provision</span></td>
+            </tr>
+
+            <tr>
+              <td>Digital access training</td>
+              <td>Training to support digital access</td>
+              <td><span class="status reported">Organized</span></td>
+            </tr>
+
+            <tr>
+              <td>Clinical engagement</td>
+              <td>
+                Doctors from Nalerigu Baptist Medical Centre
+                and Gambaga Polyclinic
+              </td>
+              <td><span class="status reported">Reported engagement</span></td>
+            </tr>
+
+            <tr>
+              <td>DHEA Connect</td>
+              <td>Digital healthcare platform</td>
+              <td><span class="status progress">Under development</span></td>
+            </tr>
+
+            <tr>
+              <td>Clinical deployment</td>
+              <td>Subject to clinical and technical readiness</td>
+              <td><span class="status planned">Planned</span></td>
+            </tr>
+
+            <tr>
+              <td>Longitudinal assessment</td>
+              <td>First assessment planned for January 2027</td>
+              <td><span class="status planned">Planned</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small">
+        Resource mobilization and clinical engagement are
+        reported by the initiative lead. Individual clinician
+        engagement does not establish a formal institutional
+        partnership.
+      </p>
+    </article>
+  </section>
+
+  <section>
+    <div class="section-label">05 / Project timeline</div>
+    <h2>Implementation and evaluation milestones</h2>
+
+    <article class="card">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-date">October 2026</div>
+          <h3>Humanitarian health outreach</h3>
+          <p>
+            Clinical screening, healthcare consultations,
+            needs identification and community engagement.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Two weeks after outreach</div>
+          <h3>Resource mobilization</h3>
+          <p>
+            Outreach findings presented to a private sponsor
+            and support reportedly secured.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">December 2026</div>
+          <h3>Intervention development</h3>
+          <p>
+            DHEA Connect development, evaluation planning,
+            intervention documentation and preparation
+            for operational readiness.
+          </p>
+        </div>
+
+        <div class="timeline-item future">
+          <div class="timeline-date">January 2027 — Planned</div>
+          <h3>First follow-up and individual baseline</h3>
+          <p>
+            Clinical reassessment and establishment of
+            standardized participant-level measurements.
+          </p>
+        </div>
+
+        <div class="timeline-item future">
+          <div class="timeline-date">April 2027 — Proposed</div>
+          <h3>Three-month assessment</h3>
+          <p>
+            Clinical follow-up, healthcare access and
+            implementation assessment.
+          </p>
+        </div>
+
+        <div class="timeline-item future">
+          <div class="timeline-date">July 2027 — Proposed</div>
+          <h3>Six-month assessment</h3>
+          <p>
+            Intermediate outcome and implementation review.
+          </p>
+        </div>
+
+        <div class="timeline-item future">
+          <div class="timeline-date">January 2028 — Proposed</div>
+          <h3>Twelve-month assessment</h3>
+          <p>
+            Longer-term clinical outcomes, implementation
+            findings and sustainability assessment.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="small">
+        Proposed dates assume January 2027 individual
+        baseline assessment and remain subject to
+        appropriate permissions and operational readiness.
+      </p>
+    </article>
+  </section>
+
+  <section id="evaluation">
+    <div class="section-label">06 / Monitoring and evaluation</div>
+    <h2>Prospective outcome indicators</h2>
+
+    <article class="card">
+      <p>
+        The following indicators will be assessed through
+        the proposed mixed-methods evaluation and
+        longitudinal follow-up protocol.
+      </p>
+
+      <div class="outcome-grid">
+
+        <div class="outcome">
+          <h3>Digital service reach</h3>
+          <div class="outcome-value">Not available</div>
+          <div class="small">Unique eligible beneficiaries accessing services.</div>
+        </div>
+
+        <div class="outcome">
+          <h3>Completed consultations</h3>
+          <div class="outcome-value">Not available</div>
+          <div class="small">Documented completed clinical encounters.</div>
+        </div>
+
+        <div class="outcome">
+          <h3>BP reassessment</h3>
+          <div class="outcome-value">Not available</div>
+          <div class="small">Follow-up coverage among eligible participants.</div>
+        </div>
+
+        <div class="outcome">
+          <h3>Medication continuity</h3>
+          <div class="outcome-value">Not available</div>
+          <div class="small">Prescribed refills received without documented interruption.</div>
+        </div>
+
+        <div class="outcome">
+          <h3>Referral completion</h3>
+          <div class="outcome-value">Not available</div>
+          <div class="small">Confirmed completion of DHEA referrals.</div>
+        </div>
+
+        <div class="outcome">
+          <h3>Change in systolic BP</h3>
+          <div class="outcome-value">Not available</div>
+          <div class="small">Within-participant change using comparable paired measurements.</div>
+        </div>
+
+      </div>
+
+      <div class="notice" style="margin:22px 0 0">
+        No prospective outcome data have been entered.
+        Missing or unavailable results are not displayed
+        as zero. The dashboard does not claim demonstrated
+        intervention effectiveness.
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="section-label">07 / Evidence transparency</div>
+    <h2>Data and methodology</h2>
+
+    <div class="two-columns">
+
+      <article class="card">
+        <h3>Data sources</h3>
+
+        <ul>
+          <li>Gambaga Humanitarian Health Outreach Report.</li>
+          <li>Aggregate October 2026 screening findings.</li>
+          <li>Project-lead-reported intervention implementation.</li>
+          <li>Prospective monitoring and evaluation documentation.</li>
+        </ul>
+
+        <p class="small">
+          No participant-level clinical records are
+          included in this public dashboard.
+        </p>
+
+        <button class="action-button" id="downloadCsv">
+          Export aggregate data (CSV)
+        </button>
+
+        <button class="action-button" id="printDashboard">
+          Print dashboard
+        </button>
+      </article>
+
+      <article class="card">
+        <h3>Interpretation and limitations</h3>
+
+        <ul>
+          <li>Outreach participants are not a representative population sample.</li>
+          <li>Elevated BP readings are not equivalent to confirmed hypertension.</li>
+          <li>Individual historical BP measurements are unavailable for this analysis.</li>
+          <li>Resource mobilization is project-lead-reported.</li>
+          <li>Intended intervention coverage is not measured utilization.</li>
+          <li>Longitudinal clinical outcomes remain to be evaluated.</li>
+          <li>No causal intervention effects have been established.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="documents">
+    <div class="section-label">08 / Supporting portfolio</div>
+    <h2>Explore the project documentation</h2>
+
+    <div class="document-grid" id="documentLinks"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Dr. Emmanuel Kwame Akuamoah, MBChB</strong>
+
+    <p>
+      Physician | Public Health Researcher | Humanitarian Volunteer
+    </p>
+
+    <p>
+      Advancing equitable healthcare access through
+      humanitarian leadership, epidemiological research,
+      evidence-informed interventions and digital innovation.
+    </p>
+
+    <p>
+      <a href="https://github.com/emmanuel-akuamoah">
+        GitHub profile
+      </a>
+      &nbsp; | &nbsp;
+      <a href="https://github.com/emmanuel-akuamoah/Gambaga-Humanitarian-Health-Outreach">
+        Project repository
+      </a>
+    </p>
+
+    <p>
+      DHEA Ghana | Public health portfolio | December 2026
+    </p>
+
+    <p><em>Healthcare as a right, not a privilege.</em></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const populationData = {
+  all: {
+    count: 141,
+    label: "Screened",
+    title: "141 participants",
+    description:
+      "Total documented humanitarian outreach reach.",
+    color: null
+  },
+
+  women: {
+    count: 87,
+    label: "Women",
+    title: "87 women — 61.7%",
+    description:
+      "Women residing at the Gambaga Outcast Home. Among the 87 women screened, 29 had elevated blood pressure readings.",
+    color: "#16877d"
+  },
+
+  children: {
+    count: 40,
+    label: "Children",
+    title: "40 children — 28.4%",
+    description:
+      "Children residing at the home, intended to benefit from appropriate caretaker-assisted healthcare access.",
+    color: "#478eb8"
+  },
+
+  community: {
+    count: 14,
+    label: "Community",
+    title: "14 participants — 9.9%",
+    description:
+      "Surrounding community members reached during the outreach. They are not automatically included in the intended DHEA population.",
+    color: "#d6a04c"
+  }
+};
+
+const defaultDonut =
+  "conic-gradient(#16877d 0% 61.70212766%, " +
+  "#478eb8 61.70212766% 90.07092199%, " +
+  "#d6a04c 90.07092199% 100%)";
+
+const filterButtons = document.querySelectorAll(".filter");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+
+    const selected = populationData[button.dataset.group];
+
+    filterButtons.forEach(item => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
+    });
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+
+    document.getElementById("filterValue").textContent =
+      selected.title;
+
+    document.getElementById("filterDescription").textContent =
+      selected.description;
+
+    document.getElementById("donutValue").textContent =
+      selected.count;
+
+    document.getElementById("donutLabel").textContent =
+      selected.label;
+
+    const percentage = selected.count / 141 * 100;
+
+    document.getElementById("populationDonut").style.background =
+      selected.color
+        ? `conic-gradient(${selected.color} 0% ${percentage}%, #e5ecec ${percentage}% 100%)`
+        : defaultDonut;
+
+    document.querySelector(".donut-wrap").setAttribute(
+      "aria-label",
+      selected.title + " of the documented outreach population"
+    );
+  });
+});
+
+const repository =
+  "https://github.com/emmanuel-akuamoah/" +
+  "Gambaga-Humanitarian-Health-Outreach";
+
+const documents = [
+  {
+    title: "Humanitarian Outreach Report",
+    description: "Original field report and photographic documentation.",
+    file: "README.md"
+  },
+  {
+    title: "Humanitarian Needs Assessment",
+    description: "Healthcare needs, barriers and intervention priorities.",
+    file: "01-humanitarian-needs-assessment.md"
+  },
+  {
+    title: "Intervention Design and Leadership",
+    description: "Resource mobilization, logistics and DHEA Ghana design.",
+    file: "02-intervention-and-leadership.md"
+  },
+  {
+    title: "Epidemiological Analysis",
+    description: "Descriptive analysis of aggregate outreach findings.",
+    file: "03-epidemiological-analysis.md"
+  },
+  {
+    title: "Theory of Change",
+    description: "Proposed causal pathways and intended outcomes.",
+    file: "05-theory-of-change.md"
+  },
+  {
+    title: "Monitoring and Evaluation Framework",
+    description: "Indicators, data collection and analytical methods.",
+    file: "06-monitoring-and-evaluation.md"
+  },
+  {
+    title: "Longitudinal Follow-Up Protocol",
+    description: "Prospective cohort design and clinical outcome assessment.",
+    file: "07-longitudinal-follow-up-protocol.md"
+  },
+  {
+    title: "Health Equity Policy Brief",
+    description: "Policy options and recommendations for equitable healthcare.",
+    file: "08-health-equity-policy-brief.md"
+  }
+];
+
+const documentContainer =
+  document.getElementById("documentLinks");
+
+documents.forEach(item => {
+  const link = document.createElement("a");
+
+  link.className = "document-link";
+  link.href = repository + "/blob/main/" + item.file;
+
+  const title = document.createElement("strong");
+  title.textContent = item.title;
+
+  const description = document.createElement("span");
+  description.textContent = item.description;
+
+  link.append(title, description);
+  documentContainer.appendChild(link);
+});
+
+const aggregateData = [
+  ["indicator", "value", "unit", "evidence_status", "period"],
+  ["total_outreach_participants", 141, "persons", "documented_outreach", "October 2026"],
+  ["women_screened", 87, "persons", "documented_outreach", "October 2026"],
+  ["children_screened", 40, "persons", "documented_outreach", "October 2026"],
+  ["community_members_screened", 14, "persons", "documented_outreach", "October 2026"],
+  ["women_with_elevated_bp", 29, "persons", "aggregate_screening_finding", "October 2026"],
+  ["women_not_reported_as_elevated_bp", 58, "persons", "derived_count", "October 2026"],
+  ["elevated_bp_percentage", (29 / 87 * 100).toFixed(1), "percent", "derived_percentage", "October 2026"],
+  ["intended_adult_beneficiaries", 87, "persons", "intended_coverage", "December 2026 snapshot"],
+  ["intended_pediatric_beneficiaries", 40, "persons", "intended_coverage", "December 2026 snapshot"],
+  ["total_intended_beneficiaries", 127, "persons", "intended_coverage", "December 2026 snapshot"],
+  ["smartphones_distributed", 90, "devices", "project_lead_reported", "December 2026 snapshot"]
+];
+
+document.getElementById("downloadCsv")
+  .addEventListener("click", () => {
+
+    const csv = aggregateData.map(row =>
+      row.map(value =>
+        '"' + String(value).replace(/"/g, '""') + '"'
+      ).join(",")
+    ).join("\r\n");
+
+    const blob = new Blob([csv], {
+      type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "gambaga-aggregate-outreach-data.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+document.getElementById("printDashboard")
+  .addEventListener("click", () => window.print());
+
+</script>
+
+</body>
+</html>
