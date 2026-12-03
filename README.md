@@ -262,7 +262,7 @@ Key priorities for sustained intervention include:
 
 Two weeks after the outreach, I presented the findings to a private sponsor and secured support for a digital healthcare access initiative. The intervention responds to barriers identified during the outreach, particularly difficulties obtaining medication refills and maintaining continuity of care.
 
-| Resource or activity | Reported implementation status |
+| Resource or activity | Implementation status |
 | --- | --- |
 | Android phones | 90 procured and distributed |
 | Internet connectivity | MTN TurboNet |
@@ -275,7 +275,6 @@ Two weeks after the outreach, I presented the findings to a private sponsor and 
 
 DHEA Connect is intended to facilitate remote consultations, chronic disease follow-up, medication refill coordination, preventive health education and referral to appropriate in-person care. Caretaker-assisted access is intended to support children. The platform will complement, rather than replace, local clinical services. Clinical deployment will require appropriate privacy safeguards, clinical governance and testing.
 
-The resource mobilization and engagement described above are reported by the project lead. Intended coverage does not establish actual platform utilization or improved clinical outcomes.
 
 ### 7.2 Longitudinal Follow-Up and Evaluation
 
@@ -298,7 +297,7 @@ Pursuing graduate training in public health represents an opportunity to transla
 
 ### Informed Consent
 
-Informed verbal consent was obtained from participants and the facility caretaker for the outreach documentation. The project lead confirms that consent also covers public publication of the photographs and videos in this online portfolio. Participant dignity and confidentiality remain central to their presentation.
+Informed verbal consent was obtained from participants and the facility caretaker for the outreach documentation. Consent also covers public publication of the photographs and videos in this online portfolio. Participant dignity and confidentiality remain central to their presentation.
 
 This publicly accessible portfolio is intended for professional and academic review, with respect for participant dignity, confidentiality and the agreed scope of consent.
 
@@ -308,7 +307,7 @@ The photographs and videos should not be reproduced or redistributed beyond that
 
 The outreach screening figures were verified by the Medical Superintendent of Gambaga.
 
-The documented figures represent screening outputs and immediate clinical interventions rather than independently established long-term clinical outcomes.
+The documented figures represent screening outputs and immediate clinical interventions rather than long-term clinical outcomes.
 
 ### Responsible Representation
 
