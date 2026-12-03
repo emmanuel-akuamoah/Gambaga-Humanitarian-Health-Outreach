@@ -1,9 +1,9 @@
 
-# Gambaga Humanitarian Health Outreach
+# Gambaga Humanitarian Health Outreach Report
 
 ### Humanitarian Healthcare, Community Engagement and Health Equity
 
-**Gambaga, North East Region, Ghana | October 2026**
+**Gambaga, North East Region, Ghana**
 
 <img width="500" height="360" alt="Photo_02_image(1)" src="https://github.com/user-attachments/assets/b83e95ee-21c8-4ff8-ac06-1d7d83d09eb6" />
 
@@ -23,7 +23,7 @@ This portfolio documents a humanitarian health outreach in Gambaga, including en
 
 The initiative brought clinical services, preventive health education and material assistance closer to individuals experiencing barriers to healthcare. Through collaboration with traditional authorities and local healthcare personnel, the outreach sought to address immediate healthcare needs while exploring the broader social and structural determinants of health.
 
-The initiative illustrates the intersection of clinical medicine, humanitarian service, community partnership, health equity and public health practice.
+The initiative illustrates the intersection of clinical medicine, humanitarian service, community partnership, health equity and public health practice. The findings subsequently informed Digital Health for Equitable Access (DHEA Ghana), an initiative to improve continuity of care beyond the outreach. This report documents the original outreach and its connection to subsequent intervention development and evaluation.
 
 ## 2. Background and Humanitarian Context
 
@@ -258,6 +258,29 @@ Key priorities for sustained intervention include:
 - Integration of marginalized populations into routine healthcare services.
 
 
+### 7.1 From Outreach to Digital Health for Equitable Access (DHEA Ghana)
+
+Two weeks after the outreach, I presented the findings to a private sponsor and secured support for a digital healthcare access initiative. The intervention responds to barriers identified during the outreach, particularly difficulties obtaining medication refills and maintaining continuity of care.
+
+| Resource or activity | Reported implementation status |
+| --- | --- |
+| Android phones | 90 procured and distributed |
+| Internet connectivity | MTN TurboNet |
+| Women intended to benefit | 87 |
+| Children intended to benefit through caretaker-assisted access | 40 |
+| Total intended beneficiaries | 127 |
+| Training | Organized to support digital access |
+| Clinical engagement | Doctors engaged from Nalerigu Baptist Medical Centre and Gambaga Polyclinic |
+| DHEA Connect | Platform under development |
+
+DHEA Connect is intended to facilitate remote consultations, chronic disease follow-up, medication refill coordination, preventive health education and referral to appropriate in-person care. Caretaker-assisted access is intended to support children. The platform will complement, rather than replace, local clinical services. Clinical deployment will require appropriate privacy safeguards, clinical governance and testing.
+
+The resource mobilization and engagement described above are reported by the project lead. Intended coverage does not establish actual platform utilization or improved clinical outcomes.
+
+### 7.2 Longitudinal Follow-Up and Evaluation
+
+The first follow-up assessment is planned for January 2027, subject to appropriate permissions and clinical arrangements. The proposed evaluation will examine blood pressure follow-up, treatment continuity, healthcare utilization, digital access and participant experiences of barriers to care. Findings will inform subsequent intervention refinement and health policy recommendations. No longitudinal outcomes are claimed at this stage.
+
 ## 8. Public Health Reflection
 
 This experience reinforced my conviction that healthcare should be a right rather than a privilege.
@@ -268,7 +291,6 @@ The identification of treatment access barriers among women with elevated blood 
 
 It also strengthened my understanding that effective healthcare delivery requires more than clinical expertise. It requires community partnership, effective health systems, evidence-informed policies and a commitment to equity.
 
-I want to help build healthcare systems capable of reaching communities I may never have the opportunity to visit.
 
 Pursuing graduate training in public health represents an opportunity to translate these experiences into evidence-informed, sustainable interventions that address the structural barriers affecting underserved populations.
 
@@ -276,9 +298,9 @@ Pursuing graduate training in public health represents an opportunity to transla
 
 ### Informed Consent
 
-Informed verbal consent was obtained from participants and the facility caretaker for the outreach documentation.
+Informed verbal consent was obtained from participants and the facility caretaker for the outreach documentation. The project lead confirms that consent also covers public publication of the photographs and videos in this online portfolio. Participant dignity and confidentiality remain central to their presentation.
 
-This portfolio is intended for professional and academic review, with respect for participant dignity, confidentiality and the agreed scope of consent.
+This publicly accessible portfolio is intended for professional and academic review, with respect for participant dignity, confidentiality and the agreed scope of consent.
 
 The photographs and videos should not be reproduced or redistributed beyond that scope.
 
@@ -298,7 +320,7 @@ Video descriptions are based on sampled visual frames.
 
 ## 10. Portfolio Scope
 
-This portfolio is a curated record of one humanitarian health outreach conducted in October 2026.
+This portfolio is a curated record of the humanitarian health outreach conducted in October 2026, with a summary of subsequent intervention development and planned evaluation.
 
 It is not a formal program evaluation, epidemiological study or substitute for individual clinical records.
 
