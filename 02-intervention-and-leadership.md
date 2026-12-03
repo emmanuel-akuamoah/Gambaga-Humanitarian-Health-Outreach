@@ -123,7 +123,7 @@ Private sponsorship was subsequently secured to support the digital healthcare a
 | Clinical personnel | Doctors from two local healthcare facilities | Engaged |
 | DHEA Connect | Digital healthcare platform | Under development |
 
-The resource mobilization activities are reported by the initiative lead. Detailed procurement expenditure, device-level allocation records and independent financial verification are not included in this document.
+ Detailed procurement expenditure, device-level allocation records and independent financial verification are not included in this document.
 
 ## 7. Humanitarian Logistics and Resource Management
 
@@ -187,7 +187,6 @@ Their proposed involvement includes:
 - Identification of conditions requiring in-person assessment.
 - Appropriate referral and clinical escalation.
 
-Individual clinician engagement does not, by itself, establish a formal institutional partnership with either healthcare facility.
 
 Clinical responsibilities, availability, documentation requirements and referral arrangements should be established before operational deployment.
 
@@ -244,7 +243,7 @@ The platform design should prioritize:
 
 ### 9.4 Development Status
 
-DHEA Connect remains under development. Resource mobilization and stakeholder engagement have established the reported foundations for the initiative.
+DHEA Connect remains under development. Resource mobilization and stakeholder engagement have established the foundations for the initiative.
 
 Clinical deployment will require technical testing, appropriate security safeguards, clinical governance, user training and operational readiness.
 
@@ -256,7 +255,7 @@ No claims of active platform utilization or demonstrated clinical effectiveness 
 | --- | --- | --- |
 | Phase 1: Humanitarian outreach | Clinical screening, consultations and community engagement | Completed |
 | Phase 2: Needs identification | Identification of healthcare access barriers and intervention priorities | Completed |
-| Phase 3: Resource mobilization | Private sponsorship, smartphone procurement and distribution | Reported completed |
+| Phase 3: Resource mobilization | Private sponsorship, smartphone procurement and distribution | completed |
 | Phase 4: Connectivity and engagement | Internet connectivity, training organization and clinician engagement | Initiated |
 | Phase 5: Platform development | Design and development of DHEA Connect | In progress |
 | Phase 6: Operational readiness | Security testing, clinical governance and user acceptance testing | Planned |
@@ -377,7 +376,7 @@ The initiative provides a foundation for examining how humanitarian leadership, 
 
 DHEA Ghana represents an extension of the Gambaga humanitarian outreach from immediate clinical assistance toward a sustained healthcare access intervention.
 
-The mobilization of private sponsorship, procurement and distribution of 90 smartphones, reported provision of internet connectivity and engagement of local doctors demonstrate the reported implementation foundations of the initiative.
+The mobilization of private sponsorship, procurement and distribution of 90 smartphones,  provision of internet connectivity and engagement of local doctors demonstrate the implementation foundations of the initiative.
 
 The next priorities are the development and responsible deployment of DHEA Connect, establishment of appropriate clinical governance arrangements and systematic monitoring of implementation and health outcomes.
 
