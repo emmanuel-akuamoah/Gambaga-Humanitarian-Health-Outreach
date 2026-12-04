@@ -5,6 +5,14 @@
 
 **Gambaga, North East Region, Ghana | October 2026**
 
+## Interactive Public Health Impact Dashboard
+
+Explore the epidemiological findings, beneficiary distribution, intervention achievements, resource mobilization and longitudinal evaluation framework through the interactive dashboard.
+
+[**Launch Interactive Dashboard →**](https://emmanuel-akuamoah.github.io/Gambaga-Humanitarian-Health-Outreach/dashboard/)
+
+
+
 <img width="500" height="360" alt="Photo_02_image(1)" src="https://github.com/user-attachments/assets/b83e95ee-21c8-4ff8-ac06-1d7d83d09eb6" />
 
 *Humanitarian outreach team, Gambaga — October 2026.*
